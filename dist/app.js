@@ -49,7 +49,11 @@ async function start() {
     backward: t.backward, forward: t.forward,
   })) $(id).setAttribute('aria-label', text);
   // Keep the supplied Russian title's intentional line break.
-  if (locale !== 'ru') $('book-title').textContent = content.title;
+  if (locale !== 'ru') {
+    if (content.titleLines) {
+      $('book-title').innerHTML = content.titleLines.map(line => `<span class="title-line">${escape(line)}</span>`).join(' ');
+    } else $('book-title').textContent = content.title;
+  }
   for (const [id, text] of Object.entries({
     memoir: t.memoir, 'hero-cta': t.listen, 'library-title': t.listen,
     'library-description': t.description, 'resume-label': t.saved,

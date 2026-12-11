@@ -1,0 +1,285 @@
+{
+  "locale": "en",
+  "title": "LUCKY TO LIVE MY DREAMS",
+  "titleLines": ["Lucky to Live", "My Dreams"],
+  "author": "Leonid Vorontsov",
+  "description": "Lucky to Live My Dreams — a memoir by Leonid Vorontsov. Listen to the preface and all 24 chapters in English, download MP3s, and pick up where you left off.",
+  "parts": [
+    {
+      "id": 1,
+      "title": "From Uzbekistan to America",
+      "start": 1,
+      "end": 6
+    },
+    {
+      "id": 2,
+      "title": "Finding My Passions and My Own Path",
+      "start": 7,
+      "end": 13
+    },
+    {
+      "id": 3,
+      "title": "Putting Down Roots, Spreading My Wings",
+      "start": 14,
+      "end": 18
+    },
+    {
+      "id": 4,
+      "title": "From Multiple Sclerosis to a Stem Cell Transplant and a New Life",
+      "start": 19,
+      "end": 24
+    }
+  ],
+  "tracks": [
+    {
+      "id": "preface",
+      "number": null,
+      "part": null,
+      "title": "Preface",
+      "image": "assets/preface-en.png",
+      "audio": "audio/en/preface.mp3",
+      "duration": 127.948,
+      "bytes": 2064101
+    },
+    {
+      "id": "chapter-01",
+      "number": 1,
+      "part": 1,
+      "title": "The Beginning",
+      "image": "assets/chapter-01.webp",
+      "audio": "audio/en/chapter-01.mp3",
+      "duration": 2618.064,
+      "bytes": 20944836
+    },
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "part": 1,
+      "title": "School Years — Fewer Classmates, New Adventures, and a Final Goodbye",
+      "image": "assets/chapter-02.webp",
+      "audio": "audio/en/chapter-02.mp3",
+      "duration": 960.36,
+      "bytes": 7683330
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "part": 1,
+      "title": "Immigration — The First Changes",
+      "image": "assets/chapter-03.webp",
+      "audio": "audio/en/chapter-03.mp3",
+      "duration": 1943.832,
+      "bytes": 15551032
+    },
+    {
+      "id": "chapter-04",
+      "number": 4,
+      "part": 1,
+      "title": "Arriving in America",
+      "image": "assets/chapter-04.webp",
+      "audio": "audio/en/chapter-04.mp3",
+      "duration": 1600.104,
+      "bytes": 12801162
+    },
+    {
+      "id": "chapter-05",
+      "number": 5,
+      "part": 1,
+      "title": "Moonbeam Drive — Our First Home in America",
+      "image": "assets/chapter-05.webp",
+      "audio": "audio/en/chapter-05.mp3",
+      "duration": 2301.84,
+      "bytes": 18415118
+    },
+    {
+      "id": "chapter-06",
+      "number": 6,
+      "part": 1,
+      "title": "The Years I Almost Lost Myself",
+      "image": "assets/chapter-06.webp",
+      "audio": "audio/en/chapter-06.mp3",
+      "duration": 755.616,
+      "bytes": 6045269
+    },
+    {
+      "id": "chapter-07",
+      "number": 7,
+      "part": 2,
+      "title": "The Video Studio",
+      "image": "assets/chapter-07.webp",
+      "audio": "audio/en/chapter-07.mp3",
+      "duration": 1217.04,
+      "bytes": 9736647
+    },
+    {
+      "id": "chapter-08",
+      "number": 8,
+      "part": 2,
+      "title": "Radio Host",
+      "image": "assets/chapter-08.webp",
+      "audio": "audio/en/chapter-08.mp3",
+      "duration": 852.336,
+      "bytes": 6819009
+    },
+    {
+      "id": "chapter-09",
+      "number": 9,
+      "part": 2,
+      "title": "The Dancing Years",
+      "image": "assets/chapter-09.webp",
+      "audio": "audio/en/chapter-09.mp3",
+      "duration": 528.408,
+      "bytes": 4227592
+    },
+    {
+      "id": "chapter-10",
+      "number": 10,
+      "part": 2,
+      "title": "Adventures on the Water",
+      "image": "assets/chapter-10.webp",
+      "audio": "audio/en/chapter-10.mp3",
+      "duration": 987.216,
+      "bytes": 7898062
+    },
+    {
+      "id": "chapter-11",
+      "number": 11,
+      "part": 2,
+      "title": "Skydiving",
+      "image": "assets/chapter-11.webp",
+      "audio": "audio/en/chapter-11.mp3",
+      "duration": 1023.144,
+      "bytes": 8185472
+    },
+    {
+      "id": "chapter-12",
+      "number": 12,
+      "part": 2,
+      "title": "Flying",
+      "image": "assets/chapter-12.webp",
+      "audio": "audio/en/chapter-12.mp3",
+      "duration": 1794.936,
+      "bytes": 14359805
+    },
+    {
+      "id": "chapter-13",
+      "number": 13,
+      "part": 2,
+      "title": "Nothing Is Impossible When You See It Through",
+      "image": "assets/chapter-13-v2.png",
+      "audio": "audio/en/chapter-13.mp3",
+      "duration": 696.504,
+      "bytes": 5572388
+    },
+    {
+      "id": "chapter-14",
+      "number": 14,
+      "part": 3,
+      "title": "Returning to College",
+      "image": "assets/chapter-14.webp",
+      "audio": "audio/en/chapter-14.mp3",
+      "duration": 717.768,
+      "bytes": 5742475
+    },
+    {
+      "id": "chapter-15",
+      "number": 15,
+      "part": 3,
+      "title": "Together, No Matter What",
+      "image": "assets/chapter-15.webp",
+      "audio": "audio/en/chapter-15.mp3",
+      "duration": 1954.536,
+      "bytes": 15636623
+    },
+    {
+      "id": "chapter-16",
+      "number": 16,
+      "part": 3,
+      "title": "Starting Our Business",
+      "image": "assets/chapter-16.webp",
+      "audio": "audio/en/chapter-16.mp3",
+      "duration": 1328.616,
+      "bytes": 10629260
+    },
+    {
+      "id": "chapter-17",
+      "number": 17,
+      "part": 3,
+      "title": "My Family",
+      "image": "assets/chapter-17.webp",
+      "audio": "audio/en/chapter-17.mp3",
+      "duration": 1692.84,
+      "bytes": 13543040
+    },
+    {
+      "id": "chapter-18",
+      "number": 18,
+      "part": 3,
+      "title": "Faith, Doubt, and Freedom",
+      "image": "assets/chapter-18.webp",
+      "audio": "audio/en/chapter-18.mp3",
+      "duration": 1224.192,
+      "bytes": 9793872
+    },
+    {
+      "id": "chapter-19",
+      "number": 19,
+      "part": 4,
+      "title": "The Long Road to a Stem Cell Transplant",
+      "image": "assets/chapter-19.webp",
+      "audio": "audio/en/chapter-19.mp3",
+      "duration": 1174.2,
+      "bytes": 9393950
+    },
+    {
+      "id": "chapter-20",
+      "number": 20,
+      "part": 4,
+      "title": "The Start of the Month That Gave Me My Life Back",
+      "image": "assets/chapter-20.webp",
+      "audio": "audio/en/chapter-20.mp3",
+      "duration": 3289.536,
+      "bytes": 19737575
+    },
+    {
+      "id": "chapter-21",
+      "number": 21,
+      "part": 4,
+      "title": "My Thanksgiving Message",
+      "image": "assets/chapter-21.webp",
+      "audio": "audio/en/chapter-21.mp3",
+      "duration": 487.872,
+      "bytes": 3903310
+    },
+    {
+      "id": "chapter-22",
+      "number": 22,
+      "part": 4,
+      "title": "Isolation",
+      "image": "assets/chapter-22.webp",
+      "audio": "audio/en/chapter-22.mp3",
+      "duration": 1393.2,
+      "bytes": 11145920
+    },
+    {
+      "id": "chapter-23",
+      "number": 23,
+      "part": 4,
+      "title": "From Fear to Hope",
+      "image": "assets/chapter-23.webp",
+      "audio": "audio/en/chapter-23.mp3",
+      "duration": 1501.152,
+      "bytes": 12009544
+    },
+    {
+      "id": "chapter-24",
+      "number": 24,
+      "part": 4,
+      "title": "Coming Home",
+      "image": "assets/chapter-24.webp",
+      "audio": "audio/en/chapter-24.mp3",
+      "duration": 764.448,
+      "bytes": 6115906
+    }
+  ]
+}
