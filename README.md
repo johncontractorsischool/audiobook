@@ -35,7 +35,7 @@ The build copies JavaScript, CSS, and locale JSON into `dist/releases/<content-h
 ## Content and audio
 
 - `dist/locales/ru.json`: exact Russian chapter titles, four parts, thumbnail paths, durations, sizes, and source file references.
-- `dist/locales/en.json`: English chapter and part titles translated from the Russian table, with measured durations and file sizes for the supplied English recordings.
+- `dist/locales/en.json`: English chapter and part titles verified against the supplied English book PDF's contents (PDF pages 7–8) and all 24 chapter-opening headings, with measured durations and file sizes for the supplied English recordings.
 - `dist/assets/`: supplied cover art and all 26 illustrations, extracted from the PDF, plus the locally served Caveat font.
 - `dist/audio/ru/`: 24 chapters, foreword, and afterword. Total duration: approximately 11 hours 24 minutes.
 - `dist/audio/en/`: preface and all 24 chapters. Total duration: approximately 9 hours 9 minutes. The supplied English folder has no separate afterword; its omission was confirmed by the owner.
