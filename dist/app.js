@@ -18,10 +18,13 @@ function toast(message) {
   toastTimer = setTimeout(() => { $('toast').hidden = true; }, 8500);
 }
 
+const requested = new URL(location.href).searchParams.get('lang') || 'ru';
+const locale = languages.find(language => language.code === requested && language.available)?.code || 'ru';
+const t = messages[locale];
+
 async function start() {
-  const requested = new URL(location.href).searchParams.get('lang') || 'ru';
-  const locale = languages.find(language => language.code === requested && language.available)?.code || 'ru';
-  const t = messages[locale];
+  document.documentElement.lang = locale;
+  $('chapter-list').querySelector('.loading').textContent = t.loading;
   const response = await fetch(`locales/${locale}.json`);
   if (!response.ok) throw new Error('Content unavailable');
   const content = await response.json();
@@ -50,6 +53,7 @@ async function start() {
     'storage-detail': t.storageDetail, 'reset-progress': t.reset,
     'footer-link': t.contents, 'speed-label': t.speed,
   })) $(id).textContent = text;
+  for (const option of $('speed').options) option.textContent = `${Number(option.value).toLocaleString(locale)}×`;
   $('book-stats').textContent = t.stats(tracks.reduce((sum, track) => sum + track.duration, 0));
   $('language-menu').innerHTML = languages.map(language => language.available
     ? `<a href="?lang=${language.code}" lang="${language.code}" ${language.code === locale ? 'aria-current="page"' : ''}>${language.label}</a>`
@@ -87,8 +91,8 @@ async function start() {
   }
   const preface = tracks.find(track => track.id === 'preface');
   const afterword = tracks.find(track => track.id === 'afterword');
-  $('part-nav').innerHTML = `<a href="#preface">${t.preface}</a>` + content.parts.map(part => `<a href="#part-${part.id}">${t.part} ${part.id}</a>`).join('') + `<a href="#afterword">${t.afterword}</a>`;
-  $('chapter-list').innerHTML = `<div class="bookend">${card(preface)}</div>` + content.parts.map(part => `<section class="part-section" id="part-${part.id}" aria-labelledby="part-title-${part.id}"><header class="part-heading"><span class="part-number">${t.part} ${part.id}</span><div><h2 id="part-title-${part.id}">${escape(part.title)}</h2><p class="part-count">${t.chapterRange(part.start, part.end)}</p></div></header><div class="chapter-grid">${tracks.filter(track => track.part === part.id).map(card).join('')}</div></section>`).join('') + `<div class="bookend afterword">${card(afterword)}</div>`;
+  $('part-nav').innerHTML = (preface ? `<a href="#preface">${t.preface}</a>` : '') + content.parts.map(part => `<a href="#part-${part.id}">${t.part} ${part.id}</a>`).join('') + (afterword ? `<a href="#afterword">${t.afterword}</a>` : '');
+  $('chapter-list').innerHTML = (preface ? `<div class="bookend">${card(preface)}</div>` : '') + content.parts.map(part => `<section class="part-section" id="part-${part.id}" aria-labelledby="part-title-${part.id}"><header class="part-heading"><span class="part-number">${t.part} ${part.id}</span><div><h2 id="part-title-${part.id}">${escape(part.title)}</h2><p class="part-count">${t.chapterRange(part.start, part.end)}</p></div></header><div class="chapter-grid">${tracks.filter(track => track.part === part.id).map(card).join('')}</div></section>`).join('') + (afterword ? `<div class="bookend afterword">${card(afterword)}</div>` : '');
   $('chapter-list').setAttribute('aria-busy', 'false');
 
   const cards = new Map(tracks.map(track => [track.id, $(track.id)]));
@@ -189,7 +193,7 @@ async function start() {
     })) { try { navigator.mediaSession.setActionHandler(action, handler); } catch { /* Browser-dependent controls. */ } }
   }
   render();
-  // Restore the displayed position without loading 26 files or autoplaying.
+  // Restore the displayed position without loading the whole book or autoplaying.
   if (store.data.currentId) {
     const saved = store.get(store.data.currentId);
     if (!saved.completed) await player.select(store.data.currentId);
@@ -199,6 +203,6 @@ async function start() {
 
 start().catch(error => {
   console.error(error);
-  $('chapter-list').textContent = 'Не удалось загрузить оглавление. Пожалуйста, обновите страницу.';
+  $('chapter-list').textContent = t.contentError;
   $('chapter-list').setAttribute('aria-busy', 'false');
 });

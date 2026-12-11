@@ -20,11 +20,18 @@ test('restores exact fractional position after reopening, independently by langu
   const store = createProgressStore(storage, 'ru', tracks);
   store.save('two', 3478.425);
   store.setRate(1.5);
+  const english = createProgressStore(storage, 'en', tracks);
+  assert.equal(english.data.currentId, null);
+  english.save('one', 251.75);
+  english.setRate(1.25);
   const restored = createProgressStore(storage, 'ru', tracks);
   assert.equal(restored.data.currentId, 'two');
   assert.equal(restored.get('two').position, 3478.425);
   assert.equal(restored.data.rate, 1.5);
-  assert.equal(createProgressStore(storage, 'en', tracks).data.currentId, null);
+  const restoredEnglish = createProgressStore(storage, 'en', tracks);
+  assert.equal(restoredEnglish.data.currentId, 'one');
+  assert.equal(restoredEnglish.get('one').position, 251.75);
+  assert.equal(restoredEnglish.data.rate, 1.25);
 });
 test('recovers malformed data and clamps invalid positions', () => {
   const storage = memory();
