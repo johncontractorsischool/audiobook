@@ -1,6 +1,6 @@
 @font-face{font-family:Caveat;src:url('assets/caveat.ttf') format('truetype');font-style:normal;font-weight:400 700;font-display:swap}
 .hero h1 .title-line{text-transform:uppercase}
-@media(max-width:760px){.hero h1 .title-line{display:block;white-space:nowrap;text-transform:none}}
+@media(max-width:760px){.hero h1 .title-line{display:block;white-space:nowrap}}
 .hero-languages{display:none}.site-footer .listener-count{color:transparent;user-select:text;cursor:text;font:12px/1.5 var(--sans);min-height:18px;margin:16px 0 0;text-shadow:none}.listener-count::selection{color:#fff8ed;background:#754d31}
 @media(max-width:760px){.hero-languages{display:flex;justify-content:center;gap:24px;margin:12px auto 0;font:500 14px/1.4 var(--sans)}.hero-languages a{padding:9px 6px;min-height:38px;color:#fff8ed;text-decoration:none;text-shadow:0 1px 5px #392936;border-bottom:2px solid transparent}.hero-languages a[aria-current]{border-bottom-color:#f4d9a7}.hero-languages a:hover{text-decoration:underline}}
 .language-menu a:not([aria-current]){border-bottom-color:transparent;opacity:.8}.language-menu a:hover{opacity:1}
