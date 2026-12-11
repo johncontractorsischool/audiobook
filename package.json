@@ -5,6 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "check": "node --check dist/app.js && node --check dist/player.js && node --test tests/player.test.mjs && node scripts/check.mjs"
+    "check": "node --check dist/app.js && node --check dist/player.js && node --check dist/listeners.js && node --check api/listeners.js && node --test && node scripts/check.mjs"
   }
 }

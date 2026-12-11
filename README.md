@@ -18,7 +18,7 @@ npm run check
 
 ## Deploy to an ordinary web host
 
-Upload the **contents of `dist/`** into the site's document root. This is a portable static site; it needs no Node.js runtime, database, or account system in production. Keep the directory structure intact. Enable HTTPS, serve MP3s as `audio/mpeg`, and preserve HTTP byte-range requests for seeking. The included local server demonstrates the expected range behavior.
+Upload the **contents of `dist/`** into the site's document root. Audiobook playback is a portable static site. The optional shared listener counter additionally needs the `/api/listeners` Node.js endpoint and a Redis database; without these, playback and preferences still work and the selectable counter reports that its total is unavailable. Keep the directory structure intact. Enable HTTPS, serve MP3s as `audio/mpeg`, and preserve HTTP byte-range requests for seeking. The included local server demonstrates the expected range behavior.
 
 The `.openai/hosting.json` file identifies the registered private Sites review project. Publication requires approval to upload the recordings. This file is not required for another web host. Public release and a custom domain can be configured separately.
 
@@ -43,7 +43,7 @@ The English recordings were imported on December 11, 2026. All 24 chapter copies
 
 ## Languages
 
-Both languages are enabled. The language menu loads `?lang=ru` or `?lang=en` using the same page, layout, and audio engine. Unknown language codes fall back to Russian. Listening position, completed chapters, and playback speed are stored separately per language. Language-specific bookends are optional, so English ends at chapter 24 while Russian retains its afterword.
+Both languages are enabled. Desktop links appear in the header; mobile links sit directly below the hero's listen button. Links load `?lang=ru` or `?lang=en` using the same page, layout, and audio engine. The preference is stored in `vorontsov-audiobook:language:v1`. An explicit supported language link takes priority; plain visits and unknown language codes use the saved choice, or Russian if none exists. Blocked storage still permits language selection through links. Listening position, completed chapters, and playback speed are stored separately per language. Language-specific bookends are optional, so English ends at chapter 24 while Russian retains its afterword.
 
 To add another language:
 
@@ -58,10 +58,20 @@ No redesign, framework migration, or build step is required.
 
 The single audio element prevents simultaneous chapter playback. Local storage remembers the active chapter, fractional playback time for every chapter, completed chapters, and speed. It is updated during playback and on pause, seeking, hiding the page, and leaving the page. Playback resumes only after a user gesture. Completed chapters advance to the next recording; replaying a completed recording starts at the beginning.
 
-Progress belongs to one browser profile and one site origin. It does not sync to another device or domain. Clearing site data removes it; private browsing and blocked storage may prevent persistence. When storage is unavailable, listening remains functional and the page explains that progress cannot be saved. No analytics, cookies, or login are needed by the application. A private Sites review URL may itself require the owner's platform access.
+Progress belongs to one browser profile and one site origin. It does not sync to another device or domain. Clearing site data removes it; private browsing and blocked storage may prevent persistence. When storage is unavailable, listening remains functional and the page explains that progress cannot be saved. No cookies or login are needed by the application. A private Sites review URL may itself require the owner's platform access.
+
+## Hidden unique listener count
+
+Select the blank text line immediately below the footer's “Back to chapters” link to reveal the total. It is visually hidden, not access-controlled. The total combines Russian and English listeners and starts when shared storage is connected; previous listening cannot be reconstructed.
+
+`dist/listeners.js` records a browser after the audio element emits `playing`, not on page load, a play-button click, a seek, or an MP3 download. A random ID in `vorontsov-audiobook:listener:v1` persists across visits and languages, independently of listening progress and its reset button. Repeat plays and concurrent requests for the same ID do not increase the total. Different browsers/devices, clearing site data, and private sessions can count separately; browsers that block persistent storage are skipped to avoid repeated anonymous counts. This measures unique browser IDs, not verified people.
+
+`api/listeners.js` and `server/listeners.mjs` provide a Vercel Node.js function. The server uses the [Upstash Redis REST API](https://upstash.com/docs/redis/features/restapi), with an atomic `SADD`/`SCARD` script to deduplicate. Redis stores only hashes of random browser IDs, not IP addresses, names, chapters, or listening histories. Browser requests stay on the site's own origin; Redis credentials are server-only. Database failures never block playback or display a fabricated zero. Development, preview, and production use separate Redis keys.
+
+Connect an Upstash Redis database to the Vercel project and enable its production environment variables, then redeploy. The server accepts `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, or the Vercel integration aliases `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Use a dedicated free-plan database. The same endpoint works with `npm run dev` when these variables are set. Without configuration, it returns HTTP 503.
 
 ## Verification
 
-The eight automated tests cover independent language progress and speed restoration, chapter switching, corrupt or blocked storage, seeking before metadata loads, reset behavior, completion, and duration formatting. The content check verifies all 51 audio/image pairs across both languages, complete interface dictionaries, the 24 numbered chapters in each language, the four part ranges, and exact file sizes. Browser QA on December 11 verified English MP3 playback, exact fractional position and speed restoration after reload and language switching, seeking near the end of the longest English recording, a preface download, and desktop/mobile layouts with the language menu. The Russian uppercase title, replaced preface, chapter 13 artwork, and afterword are retained.
+The 16 automated tests cover independent language progress and speed restoration, chapter switching, corrupt or blocked storage, seeking before metadata loads, reset behavior, completion, duration formatting, saved language preference, listener deduplication, concurrent writes, retry behavior, origin/body validation, and storage failures. The content check verifies all 51 audio/image pairs across both languages, complete interface dictionaries, the 24 numbered chapters in each language, the four part ranges, and exact file sizes. Browser QA on December 11 verified English playback, exact fractional position and speed restoration, seeking, a preface download, mobile language links in both languages, remembered preference on plain visits, and mouse selection revealing the footer count against a local test store. The Russian uppercase title, replaced preface, chapter 13 artwork, and afterword are retained.
 
 The PDF is treated as design/content reference, not as authorization to access an unrelated server or make deadline commitments.

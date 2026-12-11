@@ -1,5 +1,6 @@
 import { AudiobookPlayer, createProgressStore, formatTime } from './player.js';
-import { languages, messages } from './locales.js';
+import { languages, messages, selectLocale } from './locales.js';
+import { installListenerCounter } from './listeners.js';
 
 const $ = id => document.getElementById(id);
 const icons = {
@@ -18,8 +19,10 @@ function toast(message) {
   toastTimer = setTimeout(() => { $('toast').hidden = true; }, 8500);
 }
 
-const requested = new URL(location.href).searchParams.get('lang') || 'ru';
-const locale = languages.find(language => language.code === requested && language.available)?.code || 'ru';
+let storage;
+try { storage = window.localStorage; }
+catch { storage = { getItem() { throw new Error(); }, setItem() { throw new Error(); } }; }
+const locale = selectLocale(location.search, storage);
 const t = messages[locale];
 
 async function start() {
@@ -38,7 +41,7 @@ async function start() {
   document.querySelector('.skip-link').textContent = t.skipLink;
   if (content.description) document.querySelector('meta[name="description"]').content = content.description;
   for (const [id, text] of Object.entries({
-    'menu-toggle': t.languageChoice, 'language-menu': t.languageMenu,
+    'language-menu': t.languageMenu, 'mobile-language-menu': t.languageMenu,
     'part-nav': t.partNavigation, 'resume-banner': t.resumeRegion,
     'player-dock': t.playerRegion, 'dock-range': t.seekGeneral,
     speed: t.speedControl, previous: t.previous, next: t.next,
@@ -55,29 +58,19 @@ async function start() {
   })) $(id).textContent = text;
   for (const option of $('speed').options) option.textContent = `${Number(option.value).toLocaleString(locale)}×`;
   $('book-stats').textContent = t.stats(tracks.reduce((sum, track) => sum + track.duration, 0));
-  $('language-menu').innerHTML = languages.map(language => language.available
+  const languageLinks = languages.map(language => language.available
     ? `<a href="?lang=${language.code}" lang="${language.code}" ${language.code === locale ? 'aria-current="page"' : ''}>${language.label}</a>`
     : `<span class="language-soon" lang="${language.code}">${language.label} <small lang="${locale}">${t.soon}</small></span>`).join('');
-  $('menu-toggle').addEventListener('click', () => {
-    const open = $('menu-toggle').getAttribute('aria-expanded') !== 'true';
-    $('menu-toggle').setAttribute('aria-expanded', String(open));
-    $('language-menu').classList.toggle('is-open', open);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      $('menu-toggle').setAttribute('aria-expanded', 'false');
-      $('language-menu').classList.remove('is-open');
-    }
-  });
-  let storage;
-  try { storage = window.localStorage; }
-  catch { storage = { getItem() { throw new Error(); }, setItem() { throw new Error(); } }; }
+  $('language-menu').innerHTML = languageLinks;
+  $('mobile-language-menu').innerHTML = languageLinks;
   const store = createProgressStore(storage, locale, tracks, () => {
     $('note-text').textContent = t.storageUnavailable;
     toast(t.storageError);
   });
   const audio = $('audio');
   const player = new AudiobookPlayer(audio, tracks, store);
+  installListenerCounter({ audio, output: $('listener-count'), storage,
+    text: { count: t.listenerCount, loading: t.listenerLoading, unavailable: t.listenerUnavailable } });
   const label = track => track.number ? `${t.chapter} ${track.number}` : track.title;
   const fullTitle = track => track.number ? `${label(track)}. ${track.title}` : track.title;
 

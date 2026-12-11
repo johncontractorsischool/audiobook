@@ -29,4 +29,4 @@ for (const { code } of languages.filter(language => language.available)) {
   }
   console.log(`${code}: verified 4 parts, 24 chapters, ${content.tracks.length} audio/artwork pairs, and interface translations.`);
 }
-for (const asset of ['assets/hero.webp', 'assets/caveat.ttf', 'styles.css', 'app.js', 'player.js', 'locales.js']) assert.ok(existsSync(`dist/${asset}`));
+for (const asset of ['assets/hero.webp', 'assets/caveat.ttf', 'styles.css', 'app.js', 'player.js', 'locales.js', 'listeners.js']) assert.ok(existsSync(`dist/${asset}`));

@@ -3,6 +3,16 @@ export const languages = [
   { code: 'en', label: 'English', available: true },
 ];
 
+export function selectLocale(search, storage) {
+  const available = code => languages.some(language => language.code === code && language.available);
+  const requested = new URLSearchParams(search).get('lang');
+  let saved;
+  try { saved = storage.getItem('vorontsov-audiobook:language:v1'); } catch { /* Storage is optional. */ }
+  const locale = available(requested) ? requested : available(saved) ? saved : 'ru';
+  try { storage.setItem('vorontsov-audiobook:language:v1', locale); } catch { /* Explicit language links still work. */ }
+  return locale;
+}
+
 export const messages = {
   ru: {
     memoir: 'Мемуары', listen: 'Слушать историю', soon: 'Скоро',
@@ -27,6 +37,8 @@ export const messages = {
     partNavigation: 'Части аудиокниги', resumeRegion: 'Продолжить прослушивание',
     playerRegion: 'Аудиоплеер', seekGeneral: 'Позиция воспроизведения', speedControl: 'Скорость воспроизведения',
     loading: 'Загружаем оглавление…', contentError: 'Не удалось загрузить оглавление. Пожалуйста, обновите страницу.',
+    listenerCount: count => `Уникальные слушатели: ${count.toLocaleString('ru')}`,
+    listenerLoading: 'Уникальные слушатели: загрузка…', listenerUnavailable: 'Уникальные слушатели: временно недоступно',
     stats: (duration) => `4 части · 24 главы · ${Math.floor(duration / 3600)} ч ${Math.floor(duration % 3600 / 60)} мин`,
     chapterRange: (start, end) => `Главы ${start}–${end}`,
     size: bytes => `${(bytes / (1024 * 1024)).toLocaleString('ru', { maximumFractionDigits: 1 })} МБ`,
@@ -54,6 +66,8 @@ export const messages = {
     partNavigation: 'Audiobook parts', resumeRegion: 'Continue listening',
     playerRegion: 'Audio player', seekGeneral: 'Playback position', speedControl: 'Playback speed',
     loading: 'Loading chapters…', contentError: 'The chapter list could not be loaded. Please refresh the page.',
+    listenerCount: count => `Unique listeners: ${count.toLocaleString('en')}`,
+    listenerLoading: 'Unique listeners: loading…', listenerUnavailable: 'Unique listeners: temporarily unavailable',
     stats: duration => `4 parts · 24 chapters · ${Math.floor(duration / 3600)} hr ${Math.floor(duration % 3600 / 60)} min`,
     chapterRange: (start, end) => `Chapters ${start}–${end}`,
     size: bytes => `${(bytes / (1024 * 1024)).toLocaleString('en', { maximumFractionDigits: 1 })} MB`,
