@@ -4,7 +4,7 @@ Russian and English audiobook site for Leonid Vorontsov, based on the supplied d
 
 ## Run locally
 
-Requires Node.js 20 or newer. No dependencies or build step.
+Requires Node.js 20 or newer. No dependencies. The small build script prepares versioned application files before starting the local server.
 
 ```sh
 npm run dev
@@ -18,15 +18,19 @@ npm run check
 
 ## Deploy to an ordinary web host
 
+Run `npm run build` before uploading. Set HTML responses to `Cache-Control: no-cache, max-age=0, must-revalidate`; the content-addressed files under `releases/` may be cached indefinitely. Keep previously published release folders so old open tabs can finish loading.
+
 Upload the **contents of `dist/`** into the site's document root. Audiobook playback is a portable static site. The optional shared listener counter additionally needs the `/api/listeners` Node.js endpoint and a Redis database; without these, playback and preferences still work and the selectable counter reports that its total is unavailable. Keep the directory structure intact. Enable HTTPS, serve MP3s as `audio/mpeg`, and preserve HTTP byte-range requests for seeking. The included local server demonstrates the expected range behavior.
 
 The `.openai/hosting.json` file identifies the registered private Sites review project. Publication requires approval to upload the recordings. This file is not required for another web host. Public release and a custom domain can be configured separately.
 
 ## Deploy to Vercel
 
-Import this GitHub repository and leave **Root Directory** at the repository root. The included `vercel.json` selects the **Other** framework preset, skips installation and building, and sets **Output Directory** to `dist`. Vercel then serves `dist/index.html` at `/`, with the audio, images, and chapter data at their expected paths.
+Import this GitHub repository and leave **Root Directory** at the repository root. The included `vercel.json` selects the **Other** framework preset, skips installation, runs `node scripts/build.mjs`, and sets **Output Directory** to `dist`. Vercel then serves `dist/index.html` at `/`, with the audio and images at their existing paths.
 
 Deploy the latest `main` commit after changing these settings. Serving the repository root without this output setting produces a 404 at `/`, even though `/dist/index.html` exists. No application rewrite or server function is needed.
+
+The build copies JavaScript, CSS, and locale JSON into `dist/releases/<content-hash>/` and updates the HTML to use that matching set. This prevents Cloudflare/browser caches from mixing old scripts with a new layout. Edit the original files directly under `dist/` and `dist/locales/`, then run `npm run check` and commit the generated HTML and release folder as well. Builds normalize Windows line endings and produce identical URLs on Vercel. Keep older committed releases for existing tabs. HTML and the legacy unversioned files require revalidation; only content-addressed releases get immutable caching. Audio files are not copied by the build. Saved chapter positions, language preferences, and listener IDs keep their existing storage keys.
 
 ## Content and audio
 

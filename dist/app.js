@@ -28,7 +28,8 @@ const t = messages[locale];
 async function start() {
   document.documentElement.lang = locale;
   $('chapter-list').querySelector('.loading').textContent = t.loading;
-  const response = await fetch(`locales/${locale}.json`);
+  // Load the chapter data from the same release as this module.
+  const response = await fetch(new URL(`locales/${locale}.json`, import.meta.url));
   if (!response.ok) throw new Error('Content unavailable');
   const content = await response.json();
   const tracks = content.tracks;
